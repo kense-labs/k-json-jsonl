@@ -2,6 +2,12 @@
 
 All notable changes to `k-json-jsonl` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added `reset`, `has_more`, `next_record_span`, `write_record`, and `count_records`.
+- Optimized `next_record` to scan for `\n` in a single pass instead of scanning twice.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
