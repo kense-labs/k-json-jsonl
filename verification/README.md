@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `f0b3f85449dcb18c3562de80dd17db6f8a068364`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `de6a507d7b7ab40e51025cdb83c3ad6373e4b567`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为逐行读取完整 JSON 值，支持 CRLF、无尾换行和行长度限制。坏行返回行号，显式跳过后继续。
-- [独立判据及枚举](model.k) 生成 128 个观察值，期望为真的有 92 个，为假的有 36 个。
+- [独立判据及枚举](model.k) 生成 129 个观察值，期望为真的有 93 个，为假的有 36 个。
 - 输入边界为0 至 15 字节预算和 1 至 8 位数字，检查位置与未消费行。
-- 契约文件 SHA-256 为 `89861e8543f763838316a7ea06e3c570fb26eb1586e5b1420371a40dfb55b4f2`。
+- 契约文件 SHA-256 为 `265d8abd034c1447aa3b184f7c0c349dae6c16e39befcfe81109c3d68436fd9f`。
 
 ## 结果
 
 ```text
-states: 255 generated, 128 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=127 Evaluate=127
-VERDICT: PASS
 states: 257 generated, 129 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=128 Evaluate=128
+VERDICT: PASS
+states: 259 generated, 130 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=129 Evaluate=129
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if line.len > limit { return false; }` 改为 `    if line.len >= limit { return false; }` 后，第 8 号观察值出现反例。预期 1，实际 0，后置条件 1。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if end - start > limit` 改为 `if end - start >= limit` 后，第 8 号观察值出现反例。预期 1，实际 0，后置条件 1。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
