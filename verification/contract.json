@@ -2,7 +2,14 @@
   "scope": "逐行读取完整 JSON 值，支持 CRLF、无尾换行和行长度限制。坏行返回行号，显式跳过后继续。",
   "domain": "0 至 15 字节预算和 1 至 8 位数字，检查位置与未消费行。",
   "mutant": [
-    "    if line.len > limit { return false; }",
-    "    if line.len >= limit { return false; }"
-  ]
+    "if end - start > limit",
+    "if end - start >= limit"
+  ],
+  "verifiedBounds": {
+    "full": 129,
+    "prefix": 128,
+    "previousFull": 128,
+    "previousSource": "f0b3f85449dcb18c3562de80dd17db6f8a068364",
+    "preservedRowsSha256": "4fb7285d1359b393b8fb00aea92644f5b664638f73b81b1845618a28ed81590b"
+  }
 }
